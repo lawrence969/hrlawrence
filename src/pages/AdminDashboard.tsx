@@ -699,7 +699,10 @@ const AdminDashboard = () => {
             const flow = getStatusFlow(order.order_type);
             return (
             <motion.tr key={order.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="border-b border-border last:border-0 hover:bg-muted/30 cursor-pointer" onClick={() => { setDirty(false); setSelectedOrder(order); setActivePanel("detail"); }}>
-              <td className="px-4 py-3 font-body text-sm font-medium text-foreground">{order.order_number}</td>
+              <td className="px-4 py-3 font-body text-sm font-medium text-foreground">
+                <div>{order.order_number}</div>
+                <div className="text-xs font-normal text-muted-foreground">{order.client_number ?? "No client #"}</div>
+              </td>
               <td className="px-4 py-3 font-body text-sm text-foreground">
                 {order.first_name || order.last_name
                   ? `${order.first_name || ''} ${order.last_name || ''}`.trim()
@@ -1104,6 +1107,7 @@ const AdminDashboard = () => {
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
                   <h2 className="font-display text-lg text-foreground">{selectedOrder.order_number}</h2>
+                  <span className="font-body text-xs uppercase tracking-wider text-accent">{selectedOrder.client_number ?? "No client #"}</span>
                   {dirty && (
                     <span className="font-body text-[11px] uppercase tracking-wider text-amber-700 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded">
                       Unsaved changes
