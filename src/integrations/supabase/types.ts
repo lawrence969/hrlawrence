@@ -23,6 +23,7 @@ export type Database = {
           order_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -93,6 +94,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           appointment_type: string
           created_at?: string
@@ -180,6 +182,7 @@ export type Database = {
           status: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -214,17 +217,18 @@ export type Database = {
       }
       client_email_drafts: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          content: Json
+          content: NonNullable<Json>
           id: string
           updated_at?: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           id?: string
           updated_at?: string
         }
@@ -236,6 +240,7 @@ export type Database = {
           token: string
           unsubscribed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           email: string
           token?: string
@@ -262,6 +267,7 @@ export type Database = {
           resolved_follow_up: boolean
           summary: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -340,6 +346,7 @@ export type Database = {
           profile_id: string
           tag_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -376,6 +383,7 @@ export type Database = {
           id: string
           label: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -401,6 +409,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -433,6 +442,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -461,6 +471,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -497,6 +508,7 @@ export type Database = {
           updated_at: string
           weight: string | null
         }
+        ComputedFields: never
         Insert: {
           client_cost?: number | null
           cost?: number | null
@@ -546,6 +558,7 @@ export type Database = {
           read_at: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -609,6 +622,7 @@ export type Database = {
           note_date: string
           order_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -703,6 +717,7 @@ export type Database = {
           stone_type: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           blocked_reason?: string | null
@@ -806,6 +821,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           client_number?: string | null
           created_at?: string
@@ -847,6 +863,7 @@ export type Database = {
           sent_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -913,6 +930,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -935,6 +953,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
@@ -989,6 +1008,7 @@ export type Database = {
           stone_type: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           blocked_reason?: string | null
@@ -1117,6 +1137,7 @@ export type Database = {
           stone_type: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           blocked_reason?: string | null
@@ -1245,6 +1266,7 @@ export type Database = {
           stone_type: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           blocked_reason?: string | null
@@ -1373,6 +1395,7 @@ export type Database = {
           stone_type: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           blocked_reason?: string | null
@@ -1472,12 +1495,15 @@ export type Database = {
         Returns: boolean
       }
       email_domain: { Args: { _e: string }; Returns: string }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
-      get_my_profile_id: { Args: never; Returns: string }
+      get_my_profile_id: { Args: Record<PropertyKey, never>; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
