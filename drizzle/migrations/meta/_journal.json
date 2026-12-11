@@ -29,6 +29,13 @@
       "when": 1797004403531,
       "tag": "0003_yearly_order_numbers",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797004456610,
+      "tag": "0004_client_numbers_continuous",
+      "breakpoints": true
     }
   ]
 }
